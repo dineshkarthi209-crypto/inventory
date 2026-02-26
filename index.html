@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Dinesh's Restaurant</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-section="menu">Menu</a></li>
+                <li><a href="#" class="nav-link" data-section="cart">Cart</a></li>
+                <li><a href="#" class="nav-link" data-section="orders">Recent Orders</a></li>
+                <li><a href="#" class="nav-link" data-section="reports">Reports</a></li>
+                <li><a href="#" class="nav-link" data-section="manage">Manage Menus</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Menu Section -->
+        <section id="menu-section" class="content-section active">
+            <div class="section-header">
+                <h3><i class="fas fa-book-open"></i> Menu</h3>
+                <div class="cart-badge" id="cart-badge">0</div>
+            </div>
+            <div class="menu-grid" id="menu-grid">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart-section" class="content-section">
+            <div class="section-header">
+                <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+            </div>
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+                <div class="cart-summary">
+                    <div class="bill-details" id="bill-details">
+                        <h3>Bill Summary</h3>
+                        <div class="bill-item total">
+                            <span>Total:</span>
+                            <span id="total">₹0.00</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn btn-secondary" id="clear-cart-btn">
+                                <i class="fas fa-trash"></i> Clear Cart
+                            </button>
+                            <button class="btn btn-primary" id="checkout-btn">
+                                <i class="fas fa-check"></i> Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Orders Section -->
+        <section id="orders-section" class="content-section">
+            <div class="section-header">
+                <h3><i class="fas fa-history"></i> Recent Orders</h3>
+            </div>
+            <div class="orders-container">
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports-section" class="content-section">
+            <div class="section-header">
+                <h3><i class="fas fa-chart-line"></i> Sales Reports</h3>
+            </div>
+            <div class="reports-container">
+                <div class="report-tabs">
+                    <button class="report-tab active" data-report="daily">Daily</button>
+                    <button class="report-tab" data-report="weekly">Weekly</button>
+                    <button class="report-tab" data-report="monthly">Monthly</button>
+                </div>
+                <div class="report-content" id="report-content">
+                    <!-- Reports will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Manage Menus Section -->
+        <section id="manage-section" class="content-section">
+            <div class="section-header">
+                <h3><i class="fas fa-cog"></i> Manage Menus</h3>
+            </div>
+            <div class="manage-container">
+                <div class="menu-form-container">
+                    <h2 id="form-title">Add New Menu Item</h2>
+                    <form id="menu-form">
+                        <input type="hidden" id="menu-id">
+                        <div class="form-group">
+                            <label for="menu-name">Item Name</label>
+                            <input type="text" id="menu-name" required placeholder="e.g., Idly">
+                        </div>
+                        <div class="form-group">
+                            <label for="menu-price">Price (₹)</label>
+                            <input type="number" id="menu-price" required min="0" step="0.01" placeholder="e.g., 30">
+                        </div>
+                        <div class="form-group">
+                            <label for="menu-image">Image</label>
+                            <div class="image-upload-container">
+                                <input type="file" id="menu-image-file" accept="image/*" style="display: none;">
+                                <button type="button" class="btn btn-secondary" id="upload-image-btn">
+                                    <i class="fas fa-upload"></i> Choose from Gallery
+                                </button>
+                                <input type="url" id="menu-image" placeholder="Or enter image URL"
+                                    style="margin-top: 0.5rem;">
+                                <div id="image-preview" class="image-preview"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="menu-category">Category</label>
+                            <select id="menu-category">
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="snacks">Snacks</option>
+                                <option value="beverages">Beverages</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="submit-btn">Add Item</button>
+                            <button type="button" class="btn btn-secondary" id="cancel-btn"
+                                style="display: none;">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="menu-list-container">
+                    <h2>Existing Menu Items</h2>
+                    <div class="menu-list" id="menu-list">
+                        <!-- Menu items for management will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Payment QR Code</h2>
+            <div class="qr-container">
+                <div id="qrcode"></div>
+                <p class="payment-info" id="payment-info"></p>
+            </div>
+            <button class="btn btn-primary" id="print-bill-btn">
+                <i class="fas fa-print"></i> Print Bill
+            </button>
+        </div>
+    </div>
+
+    <!-- Bill Print Section (Hidden) -->
+    <div id="print-bill" class="print-bill" style="display: none;">
+        <div class="bill-header">
+            <h2>Restaurant Bill</h2>
+            <p id="bill-date"></p>
+        </div>
+        <div class="bill-items" id="print-bill-items"></div>
+        <div class="bill-footer">
+            <div class="bill-total">
+                <p class="total-amount">Total: <span id="print-total"></span></p>
+            </div>
+            <p class="thank-you">Thank you for your visit!</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
